@@ -22,12 +22,13 @@
 </template>
 
 <script setup lang="ts">
+import { storeToRefs } from 'pinia'
 import useUserStore from '@/store/user';
 import MenuItem from './MenuItem.vue'
 import logo from '@/assets/img/logo.png'
 
 const userStore = useUserStore();
-const menus = userStore.menu
+const { menuList: menus } = storeToRefs(userStore)
 </script>
 
 <style lang="scss" scoped>

@@ -4,6 +4,47 @@ Mock.setup({
     timeout:'2000-6000'
 })
 
+// 超级管理员菜单
+const menuList0=[
+    {
+        name:'数据看板',
+        icon:'DataLine',
+        url:'/dashboard',
+    },
+    {
+        name:'组件中心',
+        icon:'Postcard',
+        url:'/component',
+    },
+    {
+        name:'系统管理',
+        icon:'System',
+        url:'/system',
+    },
+    {
+        name:'用户管理',
+        icon:'User',
+        url:'/user',
+    },
+    {
+        name:'权限管理',
+        icon:'Lock',
+        url:'/permission',
+    },
+    {
+        name:'AI智能中心',
+        icon:'ChatDotRound',
+        url:'/ai',
+        children:[
+            {
+                name:'AI助手',
+                icon:'Message',
+                url:'/ai/assistant',
+            }
+        ]
+    },
+]
+
 // 管理员菜单
 const menuList1=[
     {
@@ -21,6 +62,18 @@ const menuList1=[
         icon:'System',
         url:'/system',
     },
+    {
+        name:'AI智能中心',
+        icon:'ChatDotRound',
+        url:'/ai',
+        children:[
+            {
+                name:'AI助手',
+                icon:'Message',
+                url:'/ai/assistant',
+            }
+        ]
+    },
 ]
 
 // 用户菜单
@@ -34,7 +87,19 @@ const menuList2=[
         name:'组件中心',
         icon:'Postcard',
         url:'/component',
-    }
+    },
+    {
+        name:'AI智能中心',
+        icon:'ChatDotRound',
+        url:'/ai',
+        children:[
+            {
+                name:'AI助手',
+                icon:'Message',
+                url:'/ai/assistant',
+            }
+        ]
+    },
 ]
 
 // 在请求发送到网络之前就返回了模拟数据，从而避免了实际的跨域请求被发送到服务器。
@@ -42,7 +107,20 @@ Mock.mock('https://www.vertex.com/login','post',(options:any)=>{
     console.log('options',options)
     const {username,password}=JSON.parse(options.body)
 
-    if(username=='admin'&&password=='admin123'){
+    if(username=='superAdmin'&&password=='superAdmin123'){
+        return {
+            code:200,
+            message:'登录成功',
+            data:{
+                token:'superAdmin-token4j3b4bxa23dss32dcx',
+                user:{
+                    username:'超级管理员',
+                    roles:['superAdmin']
+                },
+                menuList:menuList0
+            }
+        }
+    }else if(username=='admin'&&password=='admin123'){
         return {
             code:200,
             message:'登录成功',

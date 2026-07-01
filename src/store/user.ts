@@ -1,38 +1,74 @@
-import { defineStore } from "pinia";
-import { loginApi } from "@/api/user";
+import { defineStore } from 'pinia'
+import { ref, computed } from 'vue'
+import { loginApi } from '@/api/user'
+import {
+  getToken,
+  setToken,
+  getUserInfo,
+  setUserInfo,
+  getMenu,
+  setMenu,
+  clearAll
+} from '@/utils/auth'
+import router from '@/router'
+
+interface UserInfo {
+  username: string
+  roles: string[]
+  [key: string]: any
+}
 
 interface LoginData {
-    username: string,
-    password: string
+  username: string
+  password: string
 }
-const useUserStore = defineStore('user', {
-    state: () => ({
-        token: sessionStorage.getItem('token') || '',
-        username: sessionStorage.getItem('username') || "",
-        roles: sessionStorage.getItem('roles') ? JSON.parse(sessionStorage.getItem('roles')!) : [],
-        menu: sessionStorage.getItem('menu') ? JSON.parse(sessionStorage.getItem('menu') || "") : [],
-    }),
-    actions: {
-        async login(loginForm: LoginData) {
-            // await只能等待成功的promise，所以用try catch捕获错误
-            try {
-                const { data: { menuList, token, user: { username, roles } } } = await loginApi(loginForm)
-                this.token = token
-                this.roles = roles
-                this.menu = menuList
-                this.username = username
-                console.log(roles,123)
-                sessionStorage.setItem('token', token)
-                sessionStorage.setItem('username', username)
-                sessionStorage.setItem('roles', JSON.stringify(roles))
-                sessionStorage.setItem('menu', JSON.stringify(menuList))
-                // router.push('/') router只能在组件中使用
 
-            } catch (error) {
-                console.log('catch', error)
-            }
-        }
-    }
+interface LoginResponse {
+  token: string
+  user: UserInfo
+  menuList: any[]
+}
+
+const useUserStore = defineStore('user', () => {
+  const token = ref<string>(getToken() || '')
+  const userInfo = ref<UserInfo | null>(getUserInfo())
+  const menuList = ref<any[]>(getMenu())
+
+  const username = computed(() => userInfo.value?.username || '')
+  const roles = computed(() => userInfo.value?.roles || [])
+  const isLoggedIn = computed(() => !!token.value)
+
+  const login = async (loginForm: LoginData): Promise<void> => {
+    const res = await loginApi(loginForm) as LoginResponse
+    const { token: newToken, user, menuList: newMenuList } = res
+
+    token.value = newToken
+    userInfo.value = user
+    menuList.value = newMenuList
+
+    setToken(newToken)
+    setUserInfo(user)
+    setMenu(newMenuList)
+  }
+
+  const logout = (): void => {
+    clearAll()
+    token.value = ''
+    userInfo.value = null
+    menuList.value = []
+    router.push('/login')
+  }
+
+  return {
+    token,
+    userInfo,
+    menuList,
+    username,
+    roles,
+    isLoggedIn,
+    login,
+    logout
+  }
 })
 
 export default useUserStore

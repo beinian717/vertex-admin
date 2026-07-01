@@ -196,24 +196,21 @@ const rules: FormRules = {
 const handleLogin = async () => {
   if (loading.value) return;
   if (!login.value) return;
-  await login.value.validate(async (valid) => {
-    if (valid) {
-      setLoading(true);
-      try {
-        await userStore.login(params);
-        ElNotification.success({
-          title: "登录成功",
-          message: "欢迎回来",
-          type: "success",
-        });
-        router.push("/");
-      } catch (err) {
-        console.log("err", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-  });
+  try {
+    await login.value.validate();
+    setLoading(true);
+    await userStore.login(params);
+    ElNotification.success({
+      title: "登录成功",
+      message: "欢迎回来",
+      type: "success",
+    });
+    router.push("/");
+  } catch (err) {
+    console.log("err", err);
+  } finally {
+    setLoading(false);
+  }
 };
 </script>
 

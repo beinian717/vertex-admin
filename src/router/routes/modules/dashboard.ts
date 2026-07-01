@@ -1,17 +1,10 @@
-import { DEFAULT_LAYOUT } from "../../basicRoute";
-import { AppRouteRecordRaw } from "../types";
+import type { AppRouteRecordRaw } from "../types";
 
-const DASHBOARD={
-    // path:'/dashboard',
-    // name:'Dashboard',
-    // component:DEFAULT_LAYOUT,
-    // children:[
-    //     {
-    //         path:'workplace',
-    //         name:'Workplace',
-    //         component:()=>import('@/views/dashboard/workplace.vue')
-    //     }
-    // ]
+const DASHBOARD: AppRouteRecordRaw = {
+  path: '/dashboard',
+  name: 'Dashboard',
+  component: () => import('@/layout/DefaultLayout.vue'),
+  children: []
 }
 
 export default DASHBOARD

@@ -23,6 +23,12 @@ const routes:RouteRecordRaw[]=[
                 path:'/component',
                 name:'Component',
                 component:()=>import('@/views/component/index.vue')
+            },
+            {
+                path:'/ai/assistant',
+                name:'AiAssistant',
+                meta:{title:'AI助手'},
+                component:()=>import('@/views/ai/assistant.vue')
             }
         ]
     }

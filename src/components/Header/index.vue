@@ -69,7 +69,6 @@ const handleCommand = (command: string) => {
     router.push('/personal')
   } else if (command === 'logout') {
     userStore.logout()
-    router.push('/login')
   }
 }
 </script>
